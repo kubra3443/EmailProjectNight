@@ -25,17 +25,20 @@ namespace EmailNightProject.Controllers
 		[HttpPost]
 		public async Task<IActionResult> CreateUser(UserRegisterDto userRegisterDto)
 		{
-			AppUser appUser=new AppUser()
+            Random rnd = new Random();
+            int x = rnd.Next(100000, 1000000);
+            AppUser appUser=new AppUser()
 			{
 				UserName = userRegisterDto.Username,
 				Email = userRegisterDto.Email,
 				Name = userRegisterDto.Name,
-				Surname = userRegisterDto.Surname
+				Surname = userRegisterDto.Surname,
+				ConfirmCode=x.ToString()
 			};
             var result = await _userManager.CreateAsync(appUser, userRegisterDto.Password);
             if (result.Succeeded)
             {
-                return RedirectToAction("UserList");
+                return RedirectToAction("UserLogin", "Login");
             }
             else
             {
