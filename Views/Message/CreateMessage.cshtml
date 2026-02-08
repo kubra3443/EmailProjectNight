@@ -1,14 +1,15 @@
 ﻿@model Message
-
 @{
-    Layout = null;
+    ViewData["Title"] = "CreateMessage";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
 
 <form method="post">
     <div class="container">
         <br /><br />
+    <h3>Yeni Mesaj Gönderme Sayfası</h3>
+        <br />
         <label>Alıcı Email</label>
         <input type="text" asp-for="ReceiverEmail" class="form-control" />
         <br />

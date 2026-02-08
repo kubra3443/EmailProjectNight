@@ -25,7 +25,7 @@ namespace EmailNightProject.Controllers
             var result = await _signInManager.PasswordSignInAsync(userLoginDto.Username, userLoginDto.Password, true, false);
             if (result.Succeeded)
             {
-                return RedirectToAction("Profile");
+                return RedirectToAction("UserProfile", "Profile");
             }
             return View();
         }

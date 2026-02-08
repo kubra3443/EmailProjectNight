@@ -2,48 +2,155 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - EmailNightProject</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/EmailNightProject.styles.css" asp-append-version="true" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>E-Mail Template</title>
+
+    <!-- favicon -->
+    <link rel="icon" href="/Template/vertical/assets/images/favicon-32x32.png" type="image/png" />
+
+    <!-- plugins -->
+    <link href="/Template/vertical/assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
+    <link href="/Template/vertical/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet" />
+    <link href="/Template/vertical/assets/plugins/metismenu/css/metisMenu.min.css" rel="stylesheet" />
+
+    <!-- loader -->
+    <link href="/Template/vertical/assets/css/pace.min.css" rel="stylesheet" />
+    <script src="/Template/vertical/assets/js/pace.min.js"></script>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="/Template/vertical/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Roboto&display=swap" />
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="/Template/vertical/assets/css/icons.css" />
+
+    <!-- App CSS -->
+    <link rel="stylesheet" href="/Template/vertical/assets/css/app.css" />
+    <link rel="stylesheet" href="/Template/vertical/assets/css/dark-sidebar.css" />
+    <link rel="stylesheet" href="/Template/vertical/assets/css/dark-theme.css" />
+
+    <!-- 🔒 TOGGLE KAPALI / SIDEBAR SABİT -->
+    <style>
+        .toggle-btn {
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .sidebar-wrapper {
+            width: 260px !important;
+        }
+
+        .page-wrapper {
+            margin-left: 260px !important;
+        }
+
+        .wrapper.toggled .sidebar-wrapper {
+            width: 260px !important;
+        }
+
+        .wrapper.toggled .page-wrapper {
+            margin-left: 260px !important;
+        }
+    </style>
 </head>
+
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">EmailNightProject</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <div class="wrapper">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar-wrapper" data-simplebar="true">
+            <div class="sidebar-header">
+                <img src="/Template/vertical/assets/images/logo-icon.png" class="logo-icon-2" />
+                <h4 class="logo-text">E-Mail</h4>
+
+                <!-- toggle VAR ama etkisiz -->
+                <a href="javascript:;" class="toggle-btn ms-auto">
+                    <i class="bx bx-menu"></i>
+                </a>
+            </div>
+
+            <ul class="metismenu" id="menu">
+                <li class="menu-label">MAİLLER</li>
+                <li>
+                    <a href="/Message/Inbox">
+                        <div class="parent-icon"><i class="bx bx-envelope"></i></div>
+                        <div class="menu-title">Gelen Mailler</div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/Message/CreateMessage">
+                        <div class="parent-icon"><i class="bx bx-conversation"></i></div>
+                        <div class="menu-title">Giden Mailler</div>
+                    </a>
+                </li>
+
+                <li class="menu-label">Profil</li>
+                <li>
+                    <a href="/Profile/UserProfile">
+                        <div class="parent-icon"><i class="bx bx-user-circle"></i></div>
+                        <div class="menu-title">Hakkımda</div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!-- /SIDEBAR -->
+        <!-- HEADER -->
+        <header class="top-header">
+            <nav class="navbar navbar-expand">
+                <div class="left-topbar d-flex align-items-center">
+                    <!-- toggle VAR ama etkisiz -->
+                    <a href="javascript:;" class="toggle-btn">
+                        <i class="bx bx-menu"></i>
+                    </a>
+                </div>
+
+                <div class="right-topbar ms-auto">
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown dropdown-user-profile">
+                            <a class="nav-link dropdown-toggle dropdown-toggle-nocaret" href="javascript:;" data-bs-toggle="dropdown">
+                                <div class="d-flex user-box align-items-center">
+                                    <div class="user-info">
+                                        <p class="user-name mb-0">Jessica Doe</p>
+                                    </div>
+                                    <img src="/Template/vertical/assets/images/avatars/avatar-1.png" class="user-img">
+                                </div>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end">
+                                <a class="dropdown-item" href="/Profile/UserProfile">
+                                    <i class="bx bx-user"></i> Hakkımda
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bx bx-power-off"></i> Çıkış Yap
+                                </a>
+                            </div>
                         </li>
                     </ul>
                 </div>
+            </nav>
+        </header>
+        <!-- /HEADER -->
+        <!-- PAGE -->
+        <div class="page-wrapper">
+            <div class="page-content-wrapper">
+                <div class="page-content">
+
+                    @RenderBody()
+
+                </div>
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+        </div>
+        <!-- /PAGE -->
+
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - EmailNightProject - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+    <!-- JS (AYNEN DURUYOR) -->
+    <script src="/Template/vertical/assets/js/jquery.min.js"></script>
+    <script src="/Template/vertical/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="/Template/vertical/assets/plugins/simplebar/js/simplebar.min.js"></script>
+    <script src="/Template/vertical/assets/plugins/metismenu/js/metisMenu.min.js"></script>
+    <script src="/Template/vertical/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
+    <script src="/Template/vertical/assets/js/app.js"></script>
+
 </body>
 </html>
