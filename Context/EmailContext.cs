@@ -12,7 +12,8 @@ namespace EmailNightProject.Context
 		}
 
         public DbSet<Message> Messages { get; set; }
+		public DbSet<Category> Categories { get; set; }
 
 
-    }
+	}
 }

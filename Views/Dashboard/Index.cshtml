@@ -1,0 +1,239 @@
+﻿@model List<Message>
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_UILayout.cshtml";
+}
+
+<!--breadcrumb-->
+<div class="page-breadcrumb d-none d-md-flex align-items-center mb-3">
+    <div class="breadcrumb-title pe-3">Dashboard</div>
+    <div class="ps-3">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 p-0">
+                <li class="breadcrumb-item">
+                    <a href="javascript:;"><i class='bx bx-home-alt'></i></a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">E-posta İstatistikleri</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!--end breadcrumb-->
+<!-- Üst İstatistik Kartları -->
+<div class="row">
+    <div class="col-12 col-lg-3">
+        <div class="card radius-15 bg-voilet">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div>
+                        <h2 class="mb-0 text-white">@ViewBag.sentMessages <i class='bx bxs-up-arrow-alt font-14 text-white'></i></h2>
+                    </div>
+                    <div class="ms-auto font-35 text-white">
+                        <i class="bx bx-envelope"></i>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div>
+                        <p class="mb-0 text-white">Gönderilen Mailler</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-3">
+        <div class="card radius-15 bg-primary-blue">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div>
+                        <h2 class="mb-0 text-white">@ViewBag.unreadMessages <i class='bx bxs-up-arrow-alt font-14 text-white'></i></h2>
+                    </div>
+                    <div class="ms-auto font-35 text-white">
+                        <i class="bx bx-envelope-open"></i>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div>
+                        <p class="mb-0 text-white">Okunmayan Mail Sayısı</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-3">
+        <div class="card radius-15 bg-rose">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div>
+                        <h2 class="mb-0 text-white">@ViewBag.spamMessages <i class='bx bxs-up-arrow-alt font-14 text-white'></i></h2>
+                    </div>
+                    <div class="ms-auto font-35 text-white">
+                        <i class="bx bx-error-circle"></i>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div>
+                        <p class="mb-0 text-white">Spam Mailler</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-3">
+        <div class="card radius-15 bg-sunset">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div>
+                        <h2 class="mb-0 text-white">@ViewBag.starredMessages <i class='bx bxs-up-arrow-alt font-14 text-white'></i></h2>
+                    </div>
+                    <div class="ms-auto font-35 text-white">
+                        <i class="bx bx-star"></i>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div>
+                        <p class="mb-0 text-white">Yıldızlı Mail Sayısı</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Son Gönderilen Mailler ve Ek İstatistikler -->
+<div class="row">
+
+    <!-- Sol: Tablo -->
+    <div class="col-12 col-lg-8 d-flex">
+        <div class="card radius-15 overflow-hidden w-100">
+            <div class="card-header border-bottom-0">
+                <div class="d-flex align-items-center">
+                    <div>
+                        <h5 class="mb-0">Son Gönderilen E-postalar</h5>
+                    </div>
+                    <div class="ms-auto">
+                        <button type="button" class="btn btn-white btn-sm px-4 radius-15">Tümünü Gör</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Kategori</th>
+                                <th>Mail Konusu</th>
+                                <th>Alıcı</th>
+                                <th>Tarih</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="product-img bg-transparent border">
+                                            <i class='bx bx-shopping-bag text-primary' style="font-size: 24px;"></i>
+                                        </div>
+                                    </td>
+                                    <td>@item.Category.CategoryName</td>
+                                    <td>@item.ReceiverEmail</td>
+                                    <td>@item.SendingDate.ToString("dd MMMM yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sağ: Grafik -->
+    <div class="col-12 col-lg-4 d-flex">
+        <div class="card radius-15 w-100">
+            <div class="card-body">
+                <div class="card-title">
+                    <h5 class="mb-0">Mail Kategorileri</h5>
+                </div>
+                <hr />
+                <div id="chart2"></div>
+
+                <div class="legends mt-3">
+                    <div class="row">
+                        @{
+                            var categoryNames = ViewBag.CategoryNames as List<string>;
+                            var categoryColors = new[] { "text-primary", "text-info", "text-purple", "text-danger" };
+
+                            for (int i = 0; i < categoryNames.Count; i++)
+                            {
+                                <div class="col-6 mb-2">
+                                    <div class="d-flex align-items-center">
+                                        <i class='bx bxs-circle font-13 @categoryColors[i % categoryColors.Length] me-2'></i>
+                                        <span class="@categoryColors[i % categoryColors.Length]">@categoryNames[i]</span>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <!-- ApexCharts -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <script>
+    
+
+      
+        // Mail Kategorileri Donut Chart
+        var categoryNames = @Html.Raw(Json.Serialize(ViewBag.CategoryNames));
+        var categoryCounts = @Html.Raw(Json.Serialize(ViewBag.CategoryCounts));
+
+        var options2 = {
+            series: categoryCounts,
+            chart: {
+                type: 'donut',
+                height: 300
+            },
+            labels: categoryNames,
+            colors: ['#0d6efd', '#17a2b8', '#6f42c1', '#dc3545'],
+            legend: {
+                show: false
+            },
+            dataLabels: {
+                enabled: true,
+                formatter: function (val) {
+                    return val.toFixed(0) + "%"
+                }
+            },
+            plotOptions: {
+                pie: {
+                    donut: {
+                        size: '75%',
+                        labels: {
+                            show: true,
+                            total: {
+                                show: true,
+                                label: 'Toplam',
+                                fontSize: '16px',
+                                fontWeight: 600,
+                                formatter: function (w) {
+                                    return w.globals.seriesTotals.reduce((a, b) => a + b, 0)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        };
+        var chart2 = new ApexCharts(document.querySelector("#chart2"), options2);
+        chart2.render();
+    </script>
+}

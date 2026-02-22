@@ -1,15 +1,18 @@
-﻿@model Message
+﻿@model EmailNightProject.Dtos.CreateMessageDto
+
+
+
 @{
-    ViewData["Title"] = "CreateMessage";
+    ViewData["Title"] = "SendEmail";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
 
-<form method="post">
-    <div class="container">
-        <br /><br />
-    <h3>Yeni Mesaj Gönderme Sayfası</h3>
-        <br />
+<link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container">
+    <br /><br />
+    <form method="post">
         <label>Alıcı Email</label>
         <input type="text" asp-for="ReceiverEmail" class="form-control" />
         <br />
@@ -19,6 +22,6 @@
         <label>Mesaj</label>
         <input type="text" asp-for="MessageDetail" class="form-control" />
         <br />
-        <button class="btn btn-primary">Mesajı Gönder</button>
-    </div>
-</form>
+        <button class="btn btn-info">Mail Gönder</button>
+    </form>
+</div>

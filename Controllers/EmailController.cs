@@ -8,13 +8,13 @@ namespace EmailNightProject.Controllers
     public class EmailController : Controller
     {
         [HttpGet]
-        public IActionResult Index()
+        public IActionResult SendEmail()
         {
             return View();
         }
 
         [HttpPost]
-        public IActionResult Index(MailRequestDto mailRequestDto)
+        public IActionResult SendEmail(CreateMessageDto mailRequestDto)
         {
             MimeMessage mimeMessage = new MimeMessage();
 
@@ -36,7 +36,7 @@ namespace EmailNightProject.Controllers
             client.Send(mimeMessage);
             client.Disconnect(true);
 
-            return RedirectToAction("Sendbox");
+            return RedirectToAction("Inbox", "Message");
         }
 
     }

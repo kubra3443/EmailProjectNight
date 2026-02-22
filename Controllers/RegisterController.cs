@@ -2,6 +2,7 @@
 using EmailNightProject.Entities;
 using EmailNightProject.Migrations;
 using MailKit.Net.Smtp;
+using MailKit.Security;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using MimeKit;
@@ -12,10 +13,12 @@ namespace EmailNightProject.Controllers
     public class RegisterController : Controller
     {
         private readonly UserManager<AppUser> _userManager;
+        private readonly SignInManager<AppUser> _signInManager;
 
-        public RegisterController(UserManager<AppUser> userManager)
+        public RegisterController(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager)
         {
             _userManager = userManager;
+            _signInManager = signInManager;
         }
 
         [HttpGet]
@@ -28,83 +31,91 @@ namespace EmailNightProject.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateUser(UserRegisterDto userRegisterDto)
         {
-            Random rnd = new Random();
-            string confirmCode = rnd.Next(100000, 1000000).ToString();
-
             AppUser appUser = new AppUser()
             {
-                UserName = userRegisterDto.Username,
-                Email = userRegisterDto.Email,
                 Name = userRegisterDto.Name,
                 Surname = userRegisterDto.Surname,
-                ConfirmCode = confirmCode,
-                IsEmailConfirmed = false
+                UserName = userRegisterDto.Username,
+                Email = userRegisterDto.Email
             };
             var result = await _userManager.CreateAsync(appUser, userRegisterDto.Password);
-            if (result.Succeeded)
+
+            if (!result.Succeeded)
             {
-                var message = new MimeMessage();
-
-                message.From.Add(new MailboxAddress("Admin Identity", "kubraciyrik000@gmail.com"));
-
-                message.To.Add(MailboxAddress.Parse(appUser.Email));
-                message.Subject = "Email Doğrulama Kodu";
-
-                var bodyBuilder = new BodyBuilder
+                foreach (var item in result.Errors)
                 {
-                    HtmlBody = $"<h3>Email Doğrulama Kodunuz</h3><b>{confirmCode}</b>"
-                };
-
-                message.Body = bodyBuilder.ToMessageBody();
-
-                using var client = new SmtpClient();
-                client.Connect("smtp.gmail.com", 587, false);
-                client.Authenticate("kubraciyrik000@gmail.com", "cgai gujo ksqz eciq");
-                client.Send(message);
-                client.Disconnect(true);
-
-                return RedirectToAction("ConfirmEmail");
+                    ModelState.AddModelError("", item.Description);
+                }
+                return View();
             }
+            Random random = new Random();
+            var code = random.Next(100000, 999999).ToString();
 
-            foreach (var error in result.Errors)
+            appUser.ConfirmCode = code;
+            var updatedResult = await _userManager.UpdateAsync(appUser);
+            if (!updatedResult.Succeeded)
             {
-                ModelState.AddModelError("", error.Description);
+                ModelState.AddModelError("", "Doğrulama kodu oluşturulurken bir hata oluştu. Lütfen tekrar deneyiniz.");
+                return View();
             }
 
-            return View();
+            try
+            {
+                MimeMessage mimeMessage = new MimeMessage();
+
+                MailboxAddress mailboxAddressFrom = new MailboxAddress("Admin Identity", "kubraciyrik000@gmail.com");
+                mimeMessage.From.Add(mailboxAddressFrom);
+
+                MailboxAddress mailboxAddressTo = new MailboxAddress("User", userRegisterDto.Email);
+                mimeMessage.To.Add(mailboxAddressTo);
+
+                mimeMessage.Subject = "Email Doğrulama Kodu";
+                var bodyBuilder = new BodyBuilder();
+                bodyBuilder.TextBody = $"Email doğrulama kodunuz: {code}";
+                mimeMessage.Body = bodyBuilder.ToMessageBody();
+
+                SmtpClient smtpClient = new SmtpClient();
+                smtpClient.CheckCertificateRevocation = false; 
+                smtpClient.Connect("smtp.gmail.com", 587, SecureSocketOptions.StartTls);
+                smtpClient.Authenticate("kubraciyrik000@gmail.com", "cgai gujo ksqz eciq");
+                smtpClient.Send(mimeMessage);
+                smtpClient.Disconnect(true);
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError("", "Doğrulama maili gönderilemedi");
+                return View();
+            }
+            return RedirectToAction("ConfirmEmail", new { email = userRegisterDto.Email });
         }
+
 
         [HttpGet]
-        public IActionResult ConfirmEmail()
+        public IActionResult ConfirmEmail(string email)
         {
-            return View();
+            return View(new ConfirmEmailDto { Email = email });
         }
-
         [HttpPost]
-        public async Task<IActionResult> ConfirmEmail(string email, string code)
+        public async Task<IActionResult> ConfirmEmail(ConfirmEmailDto confirmEmailDto)
         {
-            var user = await _userManager.FindByEmailAsync(email);
-
+            var user = await _userManager.FindByEmailAsync(confirmEmailDto.Email);
             if (user == null)
             {
                 ModelState.AddModelError("", "Kullanıcı bulunamadı");
                 return View();
             }
-
-            if (user.ConfirmCode == code)
+            if (user.ConfirmCode != confirmEmailDto.ConfirmCode)
             {
-                user.IsEmailConfirmed = true;
-                user.ConfirmCode = null;
-                await _userManager.UpdateAsync(user);
-
-                return RedirectToAction("UserLogin", "Login");
+                ModelState.AddModelError("", "Doğrulama kodu yanlış");
+                return View();
             }
 
-            ModelState.AddModelError("", "Doğrulama kodu hatalı");
-            return View();
+            user.EmailConfirmed = true;
+            await _userManager.UpdateAsync(user);
+            await _signInManager.SignInAsync(user, isPersistent: false);
+            return RedirectToAction("Inbox", "Mailbox");
         }
     }
 }
 
-	
 
