@@ -47,9 +47,12 @@ SQL Server
 
 Ekran görüntüler aşağıdaki gibidir
 
-<img width="1078" height="560" alt="1" src="https://github.com/user-attachments/assets/f0b1e794-0a7e-4f2e-beaa-cba3bce80dec" />
-<img width="842" height="477" alt="2" src="https://github.com/user-attachments/assets/112a4275-4785-458a-9bc4-65ce56a6f4bc" />
-<img width="384" height="239" alt="3" src="https://github.com/user-attachments/assets/c0305fa1-617b-4433-abda-33e950682977" />
-<img width="934" height="492" alt="4" src="https://github.com/user-attachments/assets/42c4ea7d-0c4b-4264-898f-14ee885af6df" />
-<img width="1361" height="578" alt="5" src="https://github.com/user-attachments/assets/27f53172-b8c3-4dae-b0ae-7fc43fa75550" />
-<img width="1353" height="525" alt="6" src="https://github.com/user-attachments/assets/2ec735cc-b09f-4fe1-a597-c6775c16b9de" />
+<img width="945" height="496" alt="image" src="https://github.com/user-attachments/assets/59c35465-0f53-44d0-95e6-7639587b51c7" />
+<img width="945" height="526" alt="image" src="https://github.com/user-attachments/assets/d2be19ac-bc5a-42af-8a85-b5dd37820fee" />
+<img width="605" height="328" alt="image" src="https://github.com/user-attachments/assets/54dfb98e-00d7-4d38-b157-f1f18549ab5e" />
+<img width="945" height="491" alt="image" src="https://github.com/user-attachments/assets/8517a5ab-24ee-4396-8a47-2abe8b1af4df" />
+<img width="945" height="389" alt="image" src="https://github.com/user-attachments/assets/865b4f02-fe4b-4d8b-ac42-d85841c07857" />
+<img width="945" height="368" alt="image" src="https://github.com/user-attachments/assets/f804268d-6a7f-4114-a32c-ccfdb4fc6280" />
+
+
+
