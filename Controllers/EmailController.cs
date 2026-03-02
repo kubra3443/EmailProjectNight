@@ -2,11 +2,19 @@
 using Microsoft.AspNetCore.Mvc;
 using MimeKit;
 using MailKit.Net.Smtp;
+using Microsoft.Extensions.Configuration;
 
 namespace EmailNightProject.Controllers
 {
     public class EmailController : Controller
     {
+        private readonly IConfiguration _configuration;
+
+        public EmailController(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
         [HttpGet]
         public IActionResult SendEmail()
         {
@@ -16,9 +24,14 @@ namespace EmailNightProject.Controllers
         [HttpPost]
         public IActionResult SendEmail(CreateMessageDto mailRequestDto)
         {
+            var email = _configuration["EmailSettings:Email"];
+            var password = _configuration["EmailSettings:Password"];
+            var host = _configuration["EmailSettings:Host"];
+            var port = int.Parse(_configuration["EmailSettings:Port"]);
+
             MimeMessage mimeMessage = new MimeMessage();
 
-            MailboxAddress mailboxAddressFrom = new MailboxAddress("Admin Identity", "kubraciyrik000@gmail.com");
+            MailboxAddress mailboxAddressFrom = new MailboxAddress("Admin Identity", email);
             mimeMessage.From.Add(mailboxAddressFrom);
 
             MailboxAddress mailboxAddressTo = new MailboxAddress("User", mailRequestDto.ReceiverEmail);
@@ -31,8 +44,8 @@ namespace EmailNightProject.Controllers
             mimeMessage.Body = bodyBuilder.ToMessageBody();
 
             SmtpClient client = new SmtpClient();
-            client.Connect("smtp.gmail.com", 587, false);
-            client.Authenticate("kubraciyrik000@gmail.com", "cgai gujo ksqz eciq");
+            client.Connect(host, port, false);
+            client.Authenticate(email, password);
             client.Send(mimeMessage);
             client.Disconnect(true);
 
